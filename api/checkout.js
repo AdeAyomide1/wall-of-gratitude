@@ -2,12 +2,12 @@
 const { PRICE, env, sbHeaders } = require("./_lib");
 const str = (v, n) => String(v == null ? "" : v).trim().slice(0, n);
 const HEX = /^#[0-9a-f]{6}$/i;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
-  const { SB, SK, PK, SITE, DOM } = env();
-  if (!SB || !SK || !PK || !SITE || !DOM) { console.error("checkout: missing environment variables"); return res.status(500).json({ error: "Server is not configured yet." }); }
-  if (false) return res.status(500).json({ error: "Server is not configured yet." });
+  const { SB, SK, PK, SITE } = env();
+  if (!SB || !SK || !PK || !SITE) { console.error("checkout: missing environment variables"); return res.status(500).json({ error: "Server is not configured yet." }); }
   try {
     const b = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     const t = b.tier;
@@ -17,13 +17,13 @@ module.exports = async (req, res) => {
       tier: t, recipient: str(b.recipient, 24), anonymous: anon,
       sender: anon ? null : str(b.sender, 24) || null,
       message: str(b.message, 300), top_text: str(b.top_text, 18) || "Thank you",
-      card_bg: b.card_bg, card_ink: b.card_ink, sender_email: null,
+      card_bg: b.card_bg, card_ink: b.card_ink, sender_email: str(b.sender_email, 120),
       sender_whatsapp: t === "call" ? str(b.sender_whatsapp, 20) : null,
       recipient_contact: str(b.recipient_contact, 120),
       delivery_channel: t === "call" ? "WhatsApp" : b.delivery_channel === "Email" ? "Email" : "WhatsApp",
     };
     if (!row.recipient || !row.message || !row.recipient_contact || (!anon && !row.sender) ||
-        (t === "call" && !row.sender_whatsapp) || !HEX.test(row.card_bg) || !HEX.test(row.card_ink))
+        (t === "call" && !row.sender_whatsapp) || !EMAIL.test(row.sender_email) || !HEX.test(row.card_bg) || !HEX.test(row.card_ink))
       return res.status(400).json({ error: "Missing or invalid details" });
 
     // 1. save the entry (the database forces status = pending_payment for paid tiers)
@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
       method: "POST",
       headers: { Authorization: "Bearer " + PK, "Content-Type": "application/json" },
       body: JSON.stringify({
-        email: `entry${e.no}@${DOM}`, amount: PRICE[t], currency: "NGN",
+        email: row.sender_email, amount: PRICE[t], currency: "NGN",
         reference: e.id, callback_url: SITE + "/", metadata: { entry_id: e.id, tier: t },
       }),
     });
@@ -49,7 +49,6 @@ module.exports = async (req, res) => {
       console.error("checkout: paystack initialize failed", ps.status, JSON.stringify(pj));
       return res.status(502).json({ error: "Could not start the payment" });
     }
-    if (false) return res.status(502).json({ error: "Could not start the payment" });
     return res.status(200).json({ url: pj.data.authorization_url, id: e.id, no: e.no });
   } catch (err) {
     console.error("checkout: unexpected error", err);
