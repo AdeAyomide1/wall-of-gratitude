@@ -210,6 +210,9 @@ body{--bg:#2a0a4d;--sf:#3a1266;--ink:#f6f0ff;--mu:#d2bff0;--ln:#6a3aa0;--btn:#f6
 <div id="mw" class="hide"><label class="f" for="my">Your WhatsApp contact</label>
 <input type="tel" id="my" placeholder="0803 000 0000">
 <div class="h"><span>We send you the recording after the call.</span></div></div>
+<label class="f" for="em">Your email</label>
+<input type="email" id="em" placeholder="you@example.com">
+<div class="h"><span>For your payment receipt. Never shown on the Wall.</span></div>
 </div>
 <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <button class="go" id="go" type="submit"></button>
@@ -294,10 +297,10 @@ document.querySelectorAll("#f input,#f textarea").forEach(e=>e.addEventListener(
 $("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(load,250)});
 $("f").addEventListener("submit",async e=>{
  e.preventDefault();const t=tr(),an=$("an").checked,to=$("to").value.trim(),fr=an?"":$("fm").value.trim(),m=$("nt").value.trim(),x=$("msg"),btn=$("go");
- const need=[!to&&"who it's for",(!an&&!fr)&&"your name (or tick anonymous)",!m&&"your message",(t!=="note"&&!$("ct").value.trim())&&"how to reach them",(t==="call"&&!$("my").value.trim())&&"your WhatsApp contact"].filter(Boolean);
+ const need=[!to&&"who it's for",(!an&&!fr)&&"your name (or tick anonymous)",!m&&"your message",(t!=="note"&&!$("ct").value.trim())&&"how to reach them",(t==="call"&&!$("my").value.trim())&&"your WhatsApp contact",(t!=="note"&&!/^\S+@\S+\.\S{2,}$/.test($("em").value.trim()))&&"your email (for the receipt)"].filter(Boolean);
  x.classList.remove("hide");
  if(need.length){x.textContent="Almost there. Please add: "+need.join(", ")+".";return}
- const row={tier:t,recipient:to,anonymous:an,sender:an?null:fr,message:m,top_text:tp,card_bg:cu?$("cb").value:C[ci][0],card_ink:cu?$("ck").value:C[ci][1],sender_email:null,sender_whatsapp:t==="call"?$("my").value.trim():null,recipient_contact:t==="note"?null:$("ct").value.trim(),delivery_channel:t==="note"?null:(t==="call"?"WhatsApp":dm)};
+ const row={tier:t,recipient:to,anonymous:an,sender:an?null:fr,message:m,top_text:tp,card_bg:cu?$("cb").value:C[ci][0],card_ink:cu?$("ck").value:C[ci][1],sender_email:t==="note"?null:$("em").value.trim(),sender_whatsapp:t==="call"?$("my").value.trim():null,recipient_contact:t==="note"?null:$("ct").value.trim(),delivery_channel:t==="note"?null:(t==="call"?"WhatsApp":dm)};
   btn.disabled=true;x.textContent="Saving...";
   const id=crypto.randomUUID();
   last={id,to,fr,m,c:cidx(row.card_bg,row.card_ink),tp,t};
