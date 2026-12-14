@@ -146,6 +146,12 @@ body{--bg:#2a0a4d;--sf:#3a1266;--ink:#f6f0ff;--mu:#d2bff0;--ln:#6a3aa0;--btn:#f6
 .gw .go{margin-top:10px}.gw .go.o{color:#fff;border-color:#ffffff66}
 .env.big{transform:rotate(-1deg);margin:34px 0 28px;padding:90px 20px 28px}
 .env.big .n{margin:70px 0 0;font-size:48px}
+a.go{display:block;text-align:center;text-decoration:none}
+.cb2{background:#fff;border:1.5px solid var(--ln);border-radius:18px;padding:18px;margin-top:22px}
+.cb2 h3{margin:0 0 6px;font:800 22px "Bricolage Grotesque";letter-spacing:-.01em}
+.cb2 ol{margin:0;padding-left:20px;color:var(--mu);font-size:15px}.cb2 li{margin-bottom:6px}
+.wan{font:600 18px ui-monospace,Menlo,monospace;text-align:center;margin:16px 0 4px}
+#wab{background:#1faa59;color:#fff;margin-top:8px}
 </style>
 </head>
 <body>
@@ -158,28 +164,33 @@ body{--bg:#2a0a4d;--sf:#3a1266;--ink:#f6f0ff;--mu:#d2bff0;--ln:#6a3aa0;--btn:#f6
 <h1>Say thank you <em>out loud.</em></h1>
 <p>Somebody held you down this year. Put their name on the Wall, and let them hear it.</p>
 <div class="hb"><a class="b2 bp" href="#send">Put someone on the wall</a><button class="b2 bg" type="button" onclick="document.getElementById('q').focus()">Find your name</button></div>
-<div class="stats"><div><b id="cnt">0</b>thank-yous on the Wall</div><div><b>3</b>ways to say it</div><div><b>Free</b>to get started</div></div>
+<div class="stats"><div><b id="cnt">0</b>thank-yous on the Wall</div><div><b>2</b>ways to say it</div><div><b>Free</b>to get started</div></div>
 </section>
-<h3 class="sec">Three ways to take part</h3><div class="tiers"><div class="tc"><div class="pr">FREE · ₦0</div><h4>The Gratitude Note</h4><p>Their name and your note on the Wall, with a simple digital design.</p></div><div class="tc"><div class="pr">₦2,000</div><h4>The Gratitude Card</h4><p>A personalised message and a beautifully designed card, sent by WhatsApp or email.</p></div><div class="tc"><div class="pr">₦3,500</div><h4>The Gratitude Call</h4><p>The card, plus an appreciation call from Soul Regalia so they hear it.</p></div></div>
+<h3 class="sec">Two ways to take part</h3><div class="tiers"><div class="tc"><div class="pr">FREE · ₦0</div><h4>The Gratitude Note</h4><p>Their name and your note on the Wall, with a simple digital design.</p></div><div class="tc"><div class="pr">₦3,500</div><h4>The Gratitude Call</h4><p>An appreciation call from Soul Regalia so they hear it. Book it on WhatsApp.</p></div></div>
 <h3 class="sec">How it works</h3>
 <ol class="steps">
-<li><i>1</i><b>Choose</b>Free, ₦2,000 or ₦3,500</li>
-<li><i>2</i><b>Details</b>Their name, your message</li>
-<li><i>3</i><b>Pay</b>Paid tiers, confirmed first</li>
-<li><i>4</i><b>We deliver</b>Card sent, call arranged</li>
+<li><i>1</i><b>Choose</b>A free Note or a ₦3,500 Call</li>
+<li><i>2</i><b>Free Note</b>Write it and it goes on the Wall</li>
+<li><i>3</i><b>Gratitude Call</b>Message us on WhatsApp to book</li>
+<li><i>4</i><b>We call</b>You get the recording</li>
 <li><i>5</i><b>On the Wall</b>They find their name</li>
 </ol>
 <h3 class="sec">The Wall</h3>
 <div class="wall" id="wl"></div>
 <footer class="ft">Soul Regalia · #WOG2026<br>Thank-yous only. Anything unkind comes down.</footer>
-<a class="cta" href="#send">Put someone on the wall · For free →</a>
+<a class="cta" href="#send">Put someone on the wall · From free →</a>
 </main>
 
 <main id="buy" class="hide"><div style="text-align:center;padding-top:18px"><img class="lg" style="margin:0 auto" src="data:image/png;base64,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" alt="Soul Regalia"></div><div class="pg">
 <a class="bk" href="#wall">← The wall</a>
 <h2>Put a name on the wall</h2>
-<p class="mu" style="margin:0">Like a Christmas card the whole country can see. Send as many as you like.</p>
+<p class="mu" style="margin:0">Like a Christmas card the whole country can see. Send as many notes as you like.</p>
 <form id="f" autocomplete="off">
+<label class="f">Which one?</label>
+<label class="opt"><input type="radio" name="t" value="note" checked><div><b>The Gratitude Note</b><span>Their name and your note on the Wall</span></div><span class="p">Free</span></label>
+<label class="opt"><input type="radio" name="t" value="call"><div><b>The Gratitude Call</b><span>An appreciation call from Soul Regalia. Book it on WhatsApp.</span></div><span class="p">₦3,500</span></label>
+
+<div id="nf">
 <label class="f" for="to">Who is it for?</label>
 <input type="text" id="to" maxlength="24" placeholder="Amaka">
 <label class="f" for="fm">Who is it from?</label>
@@ -187,11 +198,7 @@ body{--bg:#2a0a4d;--sf:#3a1266;--ink:#f6f0ff;--mu:#d2bff0;--ln:#6a3aa0;--btn:#f6
 <label class="chk"><input type="checkbox" id="an"> Stay anonymous (don't show my name)</label>
 <label class="f" for="nt">Your message</label>
 <textarea id="nt" maxlength="60" placeholder="This year was worthwhile because of you"></textarea>
-<div class="h"><span id="nh"></span><span class="c" id="cc">0/60</span></div>
-
-<label class="f">Which one?</label>
-<label class="opt"><input type="radio" name="t" value="note" checked><div><b>The Gratitude Note</b><span>Their name and your note on the Wall</span></div><span class="p">Free</span></label>
-<label class="opt"><input type="radio" name="t" value="call"><div><b>The Gratitude Call</b><span>The card, plus an appreciation call from us</span></div><span class="p">₦3,500</span></label>
+<div class="h"><span id="nh">Shown on the Wall</span><span class="c" id="cc">0/60</span></div>
 
 <label class="f">Say it in a language they best understand</label><div class="ch" id="tp"></div>
 <input type="text" id="ow" class="hide" maxlength="18" placeholder="Type your own, e.g. Dankon, Mo ṣé" style="margin-top:10px" aria-label="Your own words for the top of the card">
@@ -202,22 +209,19 @@ body{--bg:#2a0a4d;--sf:#3a1266;--ink:#f6f0ff;--mu:#d2bff0;--ln:#6a3aa0;--btn:#f6
 <figure><div class="t s" id="ps"><small><span class="a1">Thank you</span></small><div class="n" id="s2">Their name</div></div>On the wall</figure>
 <figure><div class="t l" id="pl"><small><span class="a1">Thank you</span><span id="no1">№</span></small><div><div class="n" id="l2">Their name</div><div class="m" id="l3">Your words go here.</div></div><div class="fr" id="l4">From you</div></div>When they open it</figure>
 </div>
-
-<div id="dl">
-<label class="f">Send it to them by</label><div class="ch" id="dc"></div>
-<label class="f" for="ct" id="cl">Their WhatsApp number</label>
-<input type="tel" id="ct" placeholder="0803 000 0000">
-<div id="mw" class="hide"><label class="f" for="my">Your WhatsApp contact</label>
-<input type="tel" id="my" placeholder="0803 000 0000">
-<div class="h"><span>We send you the recording after the call.</span></div></div>
-<label class="f" for="em">Your email</label>
-<input type="email" id="em" placeholder="you@example.com">
-<div class="h"><span>For your payment receipt. Never shown on the Wall.</span></div>
-</div>
 <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-<button class="go" id="go" type="submit"></button>
+<button class="go" id="go" type="submit">Put it on the wall · Free</button>
 <p class="fine">Thank-yous only. Anything unkind comes down.</p>
 <div id="msg" class="hide" role="status"></div>
+</div>
+
+<div id="cbk" class="hide"><div class="cb2">
+<h3>Book your Gratitude Call</h3>
+<p class="mu" style="margin:0 0 12px">An appreciation call from Soul Regalia, so they hear the thanks and don’t only read it. You’ll get the recording afterwards.</p>
+<ol><li>Tap the button below to message us on WhatsApp.</li><li>Tell us who the call is for and what you’d like said.</li><li>We’ll confirm everything with you there and arrange the call.</li></ol>
+<div class="wan" id="wan"></div>
+<a class="go" id="wab" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>
+</div></div>
 </form>
 </div></main>
 
@@ -243,11 +247,11 @@ body{--bg:#2a0a4d;--sf:#3a1266;--ink:#f6f0ff;--mu:#d2bff0;--ln:#6a3aa0;--btn:#f6
 const $=i=>document.getElementById(i);
 const C=[["#e8dcc3","#b4231a","#b4231a","#e8dcc3"],["#e3a91b","#15110d","#15110d","#e3a91b"],["#e9a0b5","#14452c","#14452c","#e9a0b5"],["#2f4fc4","#f3ead8","#f3ead8","#2f4fc4"],["#14452c","#e3a91b","#e3a91b","#14452c"],["#15110d","#e3a91b","#e3a91b","#15110d"]];
 const TP=["Thank you","E se","Daalu","Nagode","Danke","I love you","God bless you"];
-const T={note:["Free",60],card:["₦2,000",300],call:["₦3,500",300]};
-let ci=0,tp="Thank you",dm="WhatsApp",mine=0,N=6;const W=[];
+let ci=0,tp="Thank you",N=6;const W=[];
 const SB="https://ffhzknpwuqfyxicjnsrg.supabase.co",KEY="sb_publishable_73OaZ1XQviN4dGadSqVxsw_Hbig0Huo";
 const H={apikey:KEY};
-const PAY={card:"",call:""}; // paste your Paystack payment links here, e.g. card:"https://paystack.shop/pay/..."
+// Soul Regalia WhatsApp number for booking calls: international format, digits only (e.g. 2348012345678)
+const WA="2347071653875";
 let TOTAL=0,tm,last=null,gv=null;
 const cidx=(bg,ink)=>{bg=bg.toLowerCase();ink=ink.toLowerCase();let i=C.findIndex(c=>c[0].toLowerCase()===bg&&c[1].toLowerCase()===ink);if(i<0){C.push([bg,ink]);i=C.length-1}return i};
 async function load(){
@@ -272,47 +276,41 @@ function draw(){const q=$("q").value.trim().toLowerCase(),r=W.map((o,i)=>[o,i]).
  $("cnt").textContent=TOTAL}
 function pills(el,l,g,s){el.innerHTML="";l.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="chip";if(x===OW){b.innerHTML=PENCIL;b.classList.add("ic");b.setAttribute("aria-label","Write your own");b.title="Write your own"}else b.textContent=x;b.setAttribute("aria-pressed",g()===x);b.onclick=()=>{s(x);pills(el,l,g,s);up()};el.appendChild(b)})}
 function up(){
- const t=tr(),an=$("an").checked,c=cu?[$("cb").value,$("ck").value]:C[ci];$("cw").textContent=cu&&cr(c[0],c[1])<3?"These two colours are close, so the words may be hard to read.":"";
+ const an=$("an").checked,c=cu?[$("cb").value,$("ck").value]:C[ci];$("cw").textContent=cu&&cr(c[0],c[1])<3?"These two colours are close, so the words may be hard to read.":"";
  [$("ps"),$("pl")].forEach(e=>{e.style.setProperty("--b",c[0]);e.style.setProperty("--k",c[1])});
  document.querySelectorAll(".a1").forEach(e=>e.textContent=tp);$("no1").textContent="№"+(N+1);
  const to=$("to").value.trim()||"Their name";$("s2").textContent=to;$("l2").textContent=to;
  $("l3").textContent=$("nt").value.trim()||"Your words go here.";
  $("l4").textContent="From "+(an?"Anonymous":($("fm").value.trim()||"you"));
- $("fm").disabled=an;$("nt").maxLength=T[t][1];$("cc").textContent=$("nt").value.length+"/"+T[t][1];
- $("nh").textContent=t==="note"?"Shown on the Wall":"On your card. Only their name shows on the Wall.";
- $("dl").classList.toggle("hide",t==="note");$("mw").classList.toggle("hide",t!=="call");
- const em=t!=="call"&&dm==="Email";$("ct").type=em?"email":"tel";$("ct").placeholder=em?"them@example.com":"0803 000 0000";
- $("cl").textContent=t==="call"?"Their phone number (for the call and card)":em?"Their email address":"Their WhatsApp number";
- $("go").textContent=t==="note"?"Put it on the wall · Free":"Continue to pay · "+T[t][0];
+ $("fm").disabled=an;$("cc").textContent=$("nt").value.length+"/60";
+ const call=tr()==="call";$("nf").classList.toggle("hide",call);$("cbk").classList.toggle("hide",!call);
 }
+function setWA(){const ok=/^\d{10,15}$/.test(WA);$("wan").textContent=ok?"+"+WA:"WhatsApp number coming soon";$("wab").classList.toggle("hide",!ok);if(ok)$("wab").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Good day, I'd like to book a gratitude call")}
 let own=false;const OW="Write your own";
 const PENCIL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 let cu=false;
 const cr=(a,b)=>{const L=h=>{const n=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*n[0]+.7152*n[1]+.0722*n[2]};const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 $("ow").addEventListener("input",()=>{tp=$("ow").value.trim()||"Your words"});
-pills($("tp"),[...TP,OW],()=>own?OW:tp,v=>{own=v===OW;$("ow").classList.toggle("hide",!own);tp=own?($("ow").value.trim()||"Your words"):v;if(own)$("ow").focus()});pills($("dc"),["WhatsApp","Email"],()=>dm,v=>dm=v);
+pills($("tp"),[...TP,OW],()=>own?OW:tp,v=>{own=v===OW;$("ow").classList.toggle("hide",!own);tp=own?($("ow").value.trim()||"Your words"):v;if(own)$("ow").focus()});
 C.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.style.cssText=`--c:${c[0]};--d:${c[1]}`;b.setAttribute("aria-label","Colour "+(i+1));b.setAttribute("aria-pressed",i===0);b.onclick=()=>{ci=i;cu=false;$("cp").classList.add("hide");[...$("sw").children].forEach((x,j)=>x.setAttribute("aria-pressed",j===i));up()};$("sw").appendChild(b)});
 {const b=document.createElement("button");b.type="button";b.className="cus";b.title="Pick your own colours";b.setAttribute("aria-label","Pick your own colours");b.setAttribute("aria-pressed",false);b.innerHTML='<span>'+PENCIL+'</span>';b.onclick=()=>{cu=true;$("cp").classList.remove("hide");[...$("sw").children].forEach(x=>x.setAttribute("aria-pressed",x===b));up()};$("sw").appendChild(b)}
 document.querySelectorAll("#f input,#f textarea").forEach(e=>e.addEventListener("input",up));
 $("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(load,250)});
 $("f").addEventListener("submit",async e=>{
- e.preventDefault();const t=tr(),an=$("an").checked,to=$("to").value.trim(),fr=an?"":$("fm").value.trim(),m=$("nt").value.trim(),x=$("msg"),btn=$("go");
- const need=[!to&&"who it's for",(!an&&!fr)&&"your name (or tick anonymous)",!m&&"your message",(t!=="note"&&!$("ct").value.trim())&&"how to reach them",(t==="call"&&!$("my").value.trim())&&"your WhatsApp contact",(t!=="note"&&!/^\S+@\S+\.\S{2,}$/.test($("em").value.trim()))&&"your email (for the receipt)"].filter(Boolean);
+ e.preventDefault();const an=$("an").checked,to=$("to").value.trim(),fr=an?"":$("fm").value.trim(),m=$("nt").value.trim(),x=$("msg"),btn=$("go");
+ const need=[!to&&"who it's for",(!an&&!fr)&&"your name (or tick anonymous)",!m&&"your message"].filter(Boolean);
  x.classList.remove("hide");
  if(need.length){x.textContent="Almost there. Please add: "+need.join(", ")+".";return}
- const row={tier:t,recipient:to,anonymous:an,sender:an?null:fr,message:m,top_text:tp,card_bg:cu?$("cb").value:C[ci][0],card_ink:cu?$("ck").value:C[ci][1],sender_email:t==="note"?null:$("em").value.trim(),sender_whatsapp:t==="call"?$("my").value.trim():null,recipient_contact:t==="note"?null:$("ct").value.trim(),delivery_channel:t==="note"?null:(t==="call"?"WhatsApp":dm)};
-  btn.disabled=true;x.textContent="Saving...";
-  const id=crypto.randomUUID();
-  last={id,to,fr,m,c:cidx(row.card_bg,row.card_ink),tp,t};
-  if(!$("hp").value){
-   try{
-    if(t==="note"){row.id=id;const r=await fetch(SB+"/rest/v1/entries",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});if(!r.ok)throw new Error(r.status);const w=await fetchWall(id);if(w)last.no=w.no}
-    else{const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(row)});const j=await r.json();if(!r.ok||!j.url)throw new Error("checkout");last.id=j.id;last.no=j.no;try{sessionStorage.setItem("wog_last",JSON.stringify(last))}catch(e){}x.textContent="Taking you to Paystack to pay...";location.href=j.url;return}
-   }
-   catch(err){btn.disabled=false;x.textContent="Sorry, that didn't save. Please check your connection and try again.";return}
-  }
-  btn.disabled=false;x.classList.add("hide");
-  ["to","nt","ct"].forEach(i=>$(i).value="");up();load();location.hash="#done";
+ const row={tier:"note",recipient:to,anonymous:an,sender:an?null:fr,message:m,top_text:tp,card_bg:cu?$("cb").value:C[ci][0],card_ink:cu?$("ck").value:C[ci][1],sender_email:null,sender_whatsapp:null,recipient_contact:null,delivery_channel:null};
+ btn.disabled=true;x.textContent="Saving...";
+ const id=crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)});
+ last={id,to,fr,m,c:cidx(row.card_bg,row.card_ink),tp,t:"note"};
+ if(!$("hp").value){
+  try{row.id=id;const r=await fetch(SB+"/rest/v1/entries",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});if(!r.ok)throw new Error(r.status);const w=await fetchWall(id);if(w)last.no=w.no}
+  catch(err){btn.disabled=false;x.textContent="Sorry, that didn't save. Please check your connection and try again.";return}
+ }
+ btn.disabled=false;x.classList.add("hide");
+ ["to","nt"].forEach(i=>$(i).value="");up();load();location.hash="#done";
  });
 const lgsrc=document.querySelector("header .lg").src;document.querySelectorAll("img.lg2").forEach(i=>i.src=lgsrc);
 const link=id=>location.origin+location.pathname+"?t="+id;
@@ -327,7 +325,7 @@ async function fetchWall(id){
 function renderDone(){
  if(!last){location.hash="#wall";return}
  const o=last;
- $("d2").textContent=(o.t!=="note"?"Your payment went through. ":"")+(o.no?"Space no. "+o.no+". ":"")+"Send "+o.to+" the link so they see it.";
+ $("d2").textContent=(o.no?"Space no. "+o.no+". ":"")+"Send "+o.to+" the link so they see it.";
  $("d3").innerHTML=poster(o);$("d4").textContent="Send it to "+o.to;$("d6").textContent="See how "+o.to+" will open it";
 }
 $("d4").onclick=async()=>{const o=last;if(!o)return;const u=o.id?link(o.id):location.origin+location.pathname;
@@ -365,18 +363,10 @@ async function savePoster(o){
 }
 function route(){const h=location.hash,v=h==="#send"?"buy":h==="#done"?"done":h==="#gift"?"gift":"home";["home","buy","done","gift"].forEach(k=>$(k).classList.toggle("hide",k!==v));if(v==="done")renderDone();if(v==="gift")renderGift();window.scrollTo(0,0)}
 addEventListener("hashchange",route);
-load();up();route();
+setWA();load();up();route();
 (async()=>{
- const qs=new URLSearchParams(location.search),ref=qs.get("reference")||qs.get("trxref"),tid=qs.get("t");
- if(ref){
-  let sv=null;try{sv=JSON.parse(sessionStorage.getItem("wog_last")||"null")}catch(e){}
-  if(!sv||sv.id!==ref)sv=await fetchWall(ref);
-  if(sv){last=sv;history.replaceState(null,"",location.pathname+"#done");route();setTimeout(load,4000)}
-  else{history.replaceState(null,"",location.pathname+"#wall");const bn=document.createElement("div");bn.setAttribute("role","status");bn.style.cssText="background:#fff;color:#15110d;border-radius:16px;padding:14px 16px;font-weight:700;max-width:1100px;margin:10px max(14px,calc(50% - 550px))";bn.textContent="Thank you. Your payment went through. Your card will appear on the Wall in a moment.";$("home").insertBefore(bn,$("home").children[1]);setTimeout(load,4000);setTimeout(load,12000)}
- }else if(tid){
-  const g=await fetchWall(tid);
-  if(g){gv=g;history.replaceState(null,"",location.pathname+"#gift");route()}
- }
+ const tid=new URLSearchParams(location.search).get("t");
+ if(tid){const g=await fetchWall(tid);if(g){gv=g;history.replaceState(null,"",location.pathname+"#gift");route()}}
 })();
 </script>
 </body>
